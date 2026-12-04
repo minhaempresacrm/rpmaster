@@ -1737,8 +1737,8 @@
       if (qSlug) {
         return { slug: qSlug, strict: true, neutralPortal: false };
       }
-      if (path.includes('/darcy-luiz-advocacia')) {
-        return { slug: 'darcy-luiz', strict: true, neutralPortal: false };
+      if (path.includes('/teste-de-escritorio') || path.includes('/darcy-luiz-advocacia')) {
+        return { slug: 'teste-de-escritorio', strict: true, neutralPortal: false };
       }
       const host = (window.location.hostname || '').toLowerCase();
       if (host.includes('dayanne') || path.includes('/dayanne-castro-advocacia')) {
