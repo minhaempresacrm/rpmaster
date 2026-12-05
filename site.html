@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; connect-src 'self' https://zlnaushxdvuznlwmongk.supabase.co;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://zlnaushxdvuznlwmongk.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Advocacia &amp; Consultoria Jurídica • RPMASTER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.10/tailwindcss.js" integrity="sha384-cqoPWRPexlPol6Nnsc9Gt050DVIPQMSL4jB2ufKvIBxN7mo6FoC439ixYPCAAPq7" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.475.0/dist/umd/lucide.min.js" integrity="sha384-prOTt12iGU6/k2uoXJ3az4BWS2qoxykgxJb6pjfmRK7MYOMnMe7bWWBMPZqxwVks" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     if (window.top !== window.self) {
       try { window.top.location = window.self.location.href; } catch (_) { document.documentElement.style.display = 'none'; }
@@ -175,7 +175,7 @@
             <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="brand-btn-primary px-6 py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center gap-2">
               <i data-lucide="message-circle" class="w-4 h-4"></i> Iniciar Atendimento pelo WhatsApp
             </a>
-            <button type="button" onclick="openConsultModal()" class="brand-btn-outline px-5 py-3.5 rounded-xl font-bold text-sm text-white inline-flex items-center gap-2">
+            <button type="button" data-action="open-consult-modal" class="brand-btn-outline px-5 py-3.5 rounded-xl font-bold text-sm text-white inline-flex items-center gap-2">
               <i data-lucide="send" class="w-4 h-4 brand-accent-text"></i> Enviar Resumo do Caso
             </button>
             <a id="hero-portal-btn" href="./sistema.html" class="px-5 py-3.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 font-bold text-sm text-slate-100 inline-flex items-center gap-2 transition">
@@ -318,7 +318,7 @@
             <a id="footer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="brand-btn-primary w-full py-4 px-5 rounded-xl font-extrabold text-sm text-center inline-flex items-center justify-center gap-2">
               <i data-lucide="message-circle" class="w-5 h-5"></i> Conversar no WhatsApp Agora
             </a>
-            <button type="button" onclick="openConsultModal()" class="brand-btn-outline w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white inline-flex items-center justify-center gap-2">
+            <button type="button" data-action="open-consult-modal" class="brand-btn-outline w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white inline-flex items-center justify-center gap-2">
               <i data-lucide="mail" class="w-4 h-4 brand-accent-text"></i> Enviar Mensagem Estruturada
             </button>
             <a id="footer-portal-btn" href="./sistema.html" class="w-full py-3.5 px-5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 font-bold text-sm text-slate-200 inline-flex items-center justify-center gap-2 transition">
@@ -351,7 +351,7 @@
           <div class="text-xs font-bold uppercase tracking-widest brand-accent-text">Atendimento Direto</div>
           <h3 class="font-editorial text-2xl font-bold text-white">Resumo da Sua Demanda</h3>
         </div>
-        <button type="button" onclick="closeConsultModal()" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+        <button type="button" data-action="close-consult-modal" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -369,7 +369,7 @@
           <textarea id="cm-msg" required rows="3" placeholder="Conte brevemente como podemos ajudar..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeConsultModal()" class="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 text-xs font-bold">Cancelar</button>
+          <button type="button" data-action="close-consult-modal" class="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 text-xs font-bold">Cancelar</button>
           <button type="submit" class="brand-btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
             <i data-lucide="send" class="w-3.5 h-3.5"></i> Enviar no WhatsApp
           </button>
@@ -624,6 +624,14 @@
       window.open(buildWhatsAppUrl(waDigits, fullText), '_blank', 'noopener,noreferrer');
       closeConsultModal();
     }
+
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const act = el.dataset.action;
+      if (act === 'open-consult-modal') openConsultModal();
+      else if (act === 'close-consult-modal') closeConsultModal();
+    });
 
     document.addEventListener('DOMContentLoaded', async () => {
       const toggle = document.getElementById('mobile-menu-toggle');

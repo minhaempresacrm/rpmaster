@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://zlnaushxdvuznlwmongk.supabase.co wss://zlnaushxdvuznlwmongk.supabase.co https://api-publica.datajud.cnj.jus.br;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://zlnaushxdvuznlwmongk.supabase.co wss://zlnaushxdvuznlwmongk.supabase.co https://api-publica.datajud.cnj.jus.br; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>RPMASTER — Centro de Comando SaaS & Fábrica White-Label</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='50%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090D16'/%3E%3Cpath d='M32 6L54 18V46L32 58L10 46V18L32 6Z' fill='url(%23g)' fill-opacity='0.22' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M22 42V22H34C38.5 22 41 24.5 41 28.5C41 32.5 38.5 35 34 35H27V42H22ZM27 30.5H33.5C35.2 30.5 36.2 29.7 36.2 28.5C36.2 27.3 35.2 26.5 33.5 26.5H27V30.5Z' fill='%23FFFFFF'/%3E%3Ccircle cx='43' cy='41' r='4' fill='%2322D3EE'/%3E%3C/svg%3E">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.10/tailwindcss.js" integrity="sha384-cqoPWRPexlPol6Nnsc9Gt050DVIPQMSL4jB2ufKvIBxN7mo6FoC439ixYPCAAPq7" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.475.0/dist/umd/lucide.min.js" integrity="sha384-prOTt12iGU6/k2uoXJ3az4BWS2qoxykgxJb6pjfmRK7MYOMnMe7bWWBMPZqxwVks" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap');
@@ -129,7 +129,7 @@
               <i data-lucide="key-round" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input id="rpm-pass" type="password" required autocomplete="current-password" placeholder="••••••••••••"
                 class="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-950/80 border border-slate-700/80 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white">
-              <button type="button" onclick="const i=document.getElementById('rpm-pass'); i.type=i.type==='password'?'text':'password';"
+              <button type="button" data-action="toggle-pass" data-target="rpm-pass"
                 class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
@@ -189,31 +189,31 @@
 
         <!-- Abas de Navegação -->
         <nav class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-2xl border border-slate-800">
-          <button type="button" onclick="switchRpmTab('sistemas')" data-rpmtab="sistemas"
+          <button type="button" data-action="switch-rpm-tab" data-tab="sistemas" data-rpmtab="sistemas"
             class="rpm-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="layers" class="w-3.5 h-3.5"></i> Sistemas & Áreas
           </button>
-          <button type="button" onclick="switchRpmTab('auditoria')" data-rpmtab="auditoria"
+          <button type="button" data-action="switch-rpm-tab" data-tab="auditoria" data-rpmtab="auditoria"
             class="rpm-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Auditoria Global
           </button>
-          <button type="button" onclick="openChangePasswordModal()"
+          <button type="button" data-action="open-change-password"
             class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 cursor-pointer" title="Alterar Senha Mestra">
             <i data-lucide="lock" class="w-3.5 h-3.5 text-cyan-400"></i> Senha
           </button>
         </nav>
 
         <div class="flex items-center gap-2">
-          <button type="button" onclick="loadRpmDashboard(true)" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+          <button type="button" data-action="reload-dashboard" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-cyan-400"></i> Atualizar
           </button>
-          <button type="button" onclick="openCreateSystemModal()" class="px-3.5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
+          <button type="button" data-action="open-create-system" class="px-3.5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="plus" class="w-4 h-4"></i> Novo Jurídico
           </button>
-          <button type="button" onclick="openCreateCefModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-lg">
+          <button type="button" data-action="open-create-cef" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-lg">
             <i data-lucide="school" class="w-4 h-4"></i> Nova Escola
           </button>
-          <button type="button" onclick="handleRpmLogout()" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 cursor-pointer" title="Sair do RPMASTER">
+          <button type="button" data-action="rpm-logout" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 cursor-pointer" title="Sair do RPMASTER">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
@@ -229,15 +229,15 @@
         <!-- Seletor Multi-Produto -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
-            <button type="button" onclick="setProductFilter('todos')" data-prodfilter="todos"
+            <button type="button" data-action="set-product-filter" data-filter="todos" data-prodfilter="todos"
               class="rpm-prod-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
               Todos (<span id="count-prod-todos">0</span>)
             </button>
-            <button type="button" onclick="setProductFilter('juridico')" data-prodfilter="juridico"
+            <button type="button" data-action="set-product-filter" data-filter="juridico" data-prodfilter="juridico"
               class="rpm-prod-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
               Jurídico (<span id="count-prod-jur">0</span>)
             </button>
-            <button type="button" onclick="setProductFilter('cef')" data-prodfilter="cef"
+            <button type="button" data-action="set-product-filter" data-filter="cef" data-prodfilter="cef"
               class="rpm-prod-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
               Caixa Escolar Fácil (<span id="count-prod-cef">0</span>)
             </button>
@@ -395,7 +395,7 @@
         ? 'bg-indigo-950/95 border-cyan-400/60 text-cyan-100'
         : 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100';
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs font-bold flex items-center justify-between gap-3 ${cls}`;
-      el.innerHTML = `<span>${esc(msg)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">✕</button>`;
+      el.innerHTML = `<span>${esc(msg)}</span><button type="button" data-action="dismiss-toast" class="opacity-70 hover:opacity-100">✕</button>`;
       box.appendChild(el);
       setTimeout(() => { if (el.parentElement) el.remove(); }, 4500);
     }
@@ -785,7 +785,7 @@
                   <span class="text-slate-400">App da Escola:</span>
                   <div class="flex items-center gap-1.5">
                     <a href="${esc(cefUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-emerald-300 underline truncate max-w-[220px]">caixa-escolar-facil/?escola=${esc(e.slug)}</a>
-                    <button type="button" onclick="copyCefUrl('${e.id}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Copiar</button>
+                    <button type="button" data-action="copy-cef-url" data-id="${esc(e.id)}" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Copiar</button>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
@@ -820,35 +820,35 @@
           <!-- Barra de Comando Escola (100% UUID-only, Zero XSS) -->
           <div class="px-5 py-3.5 bg-slate-950/80 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="impersonateCef('${e.id}')"
+              <button type="button" data-action="impersonate-cef" data-id="${esc(e.id)}"
                 class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Acessar Painel
               </button>
-              <button type="button" onclick="openCreateCefModal('${e.id}')"
+              <button type="button" data-action="open-create-cef" data-id="${esc(e.id)}"
                 class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i> Clonar
               </button>
-              <button type="button" onclick="openCefModulesModal('${e.id}')"
+              <button type="button" data-action="open-cef-modules" data-id="${esc(e.id)}"
                 class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Módulos
               </button>
-              <button type="button" onclick="openCefBlockModal('${e.id}')"
+              <button type="button" data-action="open-cef-block" data-id="${esc(e.id)}"
                 class="px-3 py-1.5 rounded-xl ${isAtivo ? 'bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200' : 'bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200'} text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                 <i data-lucide="${isAtivo ? 'ban' : 'check-circle'}" class="w-3.5 h-3.5"></i> ${isAtivo ? 'Bloquear' : 'Desbloquear'}
               </button>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="openCefAvisoModal('${e.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer" title="Enviar Aviso">
+              <button type="button" data-action="open-cef-aviso" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer" title="Enviar Aviso">
                 <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
               </button>
-              <button type="button" onclick="killCefSessions('${e.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer" title="Derrubar Sessões">
+              <button type="button" data-action="kill-cef-sessions" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer" title="Derrubar Sessões">
                 <i data-lucide="power" class="w-3.5 h-3.5"></i>
               </button>
-              <button type="button" onclick="openEditCefModal('${e.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" title="Editar Escola, Plano e PIN">
+              <button type="button" data-action="open-edit-cef" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" title="Editar Escola, Plano e PIN">
                 <i data-lucide="settings" class="w-3.5 h-3.5"></i>
               </button>
               ${!isModel ? `
-                <button type="button" onclick="openDeleteCefModal('${e.id}')" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer" title="Excluir Escola">
+                <button type="button" data-action="open-delete-cef" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer" title="Excluir Escola">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               ` : ''}
@@ -997,14 +997,14 @@
                     <span class="text-slate-400">Sistema / Portal:</span>
                     <div class="flex items-center gap-1.5">
                       <a href="${esc(pubUrl)}" target="_blank" class="font-mono font-bold text-cyan-300 underline truncate max-w-[210px]">sistema.html?escritorio=${esc(e.slug)}</a>
-                      <button type="button" onclick="copyTenantUrl('${e.id}', 'portal')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Copiar</button>
+                      <button type="button" data-action="copy-tenant-url" data-id="${esc(e.id)}" data-kind="portal" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Copiar</button>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
                     <span class="text-slate-400">Site Vitrine:</span>
                     <div class="flex items-center gap-1.5">
                       <a href="${esc(siteUrl)}" target="_blank" class="font-mono font-bold ${siteEnabled ? 'text-emerald-300' : 'text-slate-500 line-through'} underline truncate max-w-[210px]">site.html?escritorio=${esc(e.slug)}</a>
-                      <button type="button" onclick="copyTenantUrl('${e.id}', 'site')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Copiar</button>
+                      <button type="button" data-action="copy-tenant-url" data-id="${esc(e.id)}" data-kind="site" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Copiar</button>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
@@ -1050,7 +1050,7 @@
             <!-- Barra de Comando do RPMASTER -->
             <div class="px-5 py-3.5 bg-slate-950/80 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="impersonateTenant('${e.id}')"
+                <button type="button" data-action="impersonate-tenant" data-id="${esc(e.id)}"
                   class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Acessar Painel
                 </button>
@@ -1058,27 +1058,27 @@
                   class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold flex items-center gap-1">
                   <i data-lucide="globe" class="w-3.5 h-3.5"></i> Site Vitrine
                 </a>
-                <button type="button" onclick="openModulesAreasModal('${e.id}')"
+                <button type="button" data-action="open-modules-areas" data-id="${esc(e.id)}"
                   class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                   <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Áreas & Módulos
                 </button>
-                <button type="button" onclick="openBlockModal('${e.id}')"
+                <button type="button" data-action="open-block" data-id="${esc(e.id)}"
                   class="px-3 py-1.5 rounded-xl ${isAtivo ? 'bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200' : 'bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200'} text-xs font-extrabold flex items-center gap-1 cursor-pointer">
                   <i data-lucide="${isAtivo ? 'ban' : 'check-circle'}" class="w-3.5 h-3.5"></i> ${isAtivo ? 'Bloquear' : 'Desbloquear'}
                 </button>
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="openAvisoModal('${e.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer" title="Enviar Aviso / Comunicado">
+                <button type="button" data-action="open-aviso" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer" title="Enviar Aviso / Comunicado">
                   <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
                 </button>
-                <button type="button" onclick="killTenantSessions('${e.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer" title="Derrubar Sessões Ativas">
+                <button type="button" data-action="kill-tenant-sessions" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer" title="Derrubar Sessões Ativas">
                   <i data-lucide="power" class="w-3.5 h-3.5"></i>
                 </button>
-                <button type="button" onclick="openEditTenantModal('${e.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" title="Editar Marca, Cores, Plano e Senha">
+                <button type="button" data-action="open-edit-tenant" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" title="Editar Marca, Cores, Plano e Senha">
                   <i data-lucide="settings" class="w-3.5 h-3.5"></i>
                 </button>
                 ${!isNat ? `
-                  <button type="button" onclick="openDeleteTenantModal('${e.id}')" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer" title="Excluir Sistema">
+                  <button type="button" data-action="open-delete-tenant" data-id="${esc(e.id)}" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer" title="Excluir Sistema">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 ` : ''}
@@ -1151,7 +1151,7 @@
               <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400"></i>
               Controle de Bloqueio — ${esc(e.nome_escritorio)}
             </h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
           <div class="space-y-3 text-xs">
@@ -1174,7 +1174,7 @@
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black cursor-pointer">Aplicar Status Agora</button>
           </div>
         </form>
@@ -1205,7 +1205,7 @@
               <span class="text-[10px] font-black uppercase tracking-widest text-cyan-400">Alteração de Áreas & Módulos</span>
               <h3 class="text-lg font-black text-white">${esc(e.nome_escritorio)}</h3>
             </div>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
           <div class="space-y-2">
@@ -1232,7 +1232,7 @@
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black cursor-pointer">Salvar Áreas & Módulos</button>
           </div>
         </form>
@@ -1267,13 +1267,13 @@
         <form onsubmit="submitAvisoForm(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Comunicado no Painel — ${esc(e.nome_escritorio)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <p class="text-xs text-slate-400">Exibe um banner fixo no topo do sistema deste cliente. Deixe em branco para remover o aviso.</p>
           <textarea id="rpm-aviso-input" rows="3" maxlength="500" placeholder="Ex: Lembrete: sua assinatura vence dia 10. Atualize seu plano para liberar o módulo Financeiro."
             class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">${esc(avisoAtual)}</textarea>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black cursor-pointer">Salvar Aviso</button>
           </div>
         </form>
@@ -1344,7 +1344,7 @@
               <span class="text-[10px] font-black uppercase tracking-widest text-cyan-400">Fábrica RPMASTER</span>
               <h3 class="text-lg font-black text-white">Criar Novo Sistema White-Label</h3>
             </div>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row items-center gap-4">
@@ -1353,7 +1353,7 @@
               <div class="font-bold text-slate-300">Paletas Prontas:</div>
               <div class="flex flex-wrap gap-1.5">
                 ${COLOR_PRESETS.map(p => `
-                  <button type="button" onclick="applyColorPreset('${p.cor1}','${p.cor2}')"
+                  <button type="button" data-action="apply-color-preset" data-cor1="${esc(p.cor1)}" data-cor2="${esc(p.cor2)}"
                     class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-[11px] font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
                     <span class="w-3 h-3 rounded-full" style="background:${p.cor1}"></span>
                     <span class="w-3 h-3 rounded-full -ml-2 border border-white" style="background:${p.cor2}"></span>
@@ -1473,7 +1473,7 @@
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-6 py-2.5 rounded-xl rpm-glow-btn text-white text-xs font-black cursor-pointer">🚀 Gerar Sistema Agora</button>
           </div>
         </form>
@@ -1524,7 +1524,7 @@
         <form onsubmit="submitEditTenant(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Editar Sistema — ${esc(e.nome_escritorio)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
@@ -1610,7 +1610,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black cursor-pointer">Salvar Alterações</button>
           </div>
         </form>
@@ -1652,7 +1652,7 @@
         <form onsubmit="submitDeleteTenant(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-rose-400">Excluir Sistema Permanentemente</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <p class="text-xs text-slate-300">
             Isso apagará permanentemente o escritório <strong>${esc(e.nome_escritorio)}</strong> e todos os clientes, processos, anexos e usuários dele.
@@ -1660,7 +1660,7 @@
           </p>
           <input id="del-confirm" required placeholder="${esc(e.slug)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-rose-500/40 text-white font-mono text-xs">
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black cursor-pointer">Confirmar Exclusão</button>
           </div>
         </form>
@@ -1716,7 +1716,7 @@
               <span class="text-[10px] font-black uppercase tracking-widest text-emerald-400">Caixa Escolar Fácil • Sem Site Vitrine</span>
               <h3 class="text-lg font-black text-white">${src ? `Clonar Escola a partir de ${esc(src.nome_escola)}` : 'Criar Nova Escola (Caixa Escolar Fácil)'}</h3>
             </div>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <input type="hidden" id="cef-clone-from" value="${esc(src ? src.id : '')}">
           ${src ? `
@@ -1801,7 +1801,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer">${src ? 'Clonar Escola Agora' : 'Criar Escola Agora'}</button>
           </div>
         </form>
@@ -1845,7 +1845,7 @@
         <form onsubmit="submitEditCef(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Editar Escola — ${esc(e.nome_escola)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
@@ -1898,7 +1898,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer">Salvar Alterações</button>
           </div>
         </form>
@@ -1934,7 +1934,7 @@
         <form onsubmit="submitCefModules(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Módulos — ${esc(e.nome_escola)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="grid grid-cols-1 gap-2.5 text-xs">
             ${CEF_MODULES.map(m => {
@@ -1951,7 +1951,7 @@
             }).join('')}
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer">Salvar Módulos</button>
           </div>
         </form>
@@ -1980,7 +1980,7 @@
         <form onsubmit="submitCefBlock(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Controle de Acesso — ${esc(e.nome_escola)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="space-y-3 text-xs">
             <div>
@@ -1997,7 +1997,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black cursor-pointer">Aplicar Status</button>
           </div>
         </form>
@@ -2023,11 +2023,11 @@
         <form onsubmit="submitCefAviso(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Aviso no App — ${esc(e.nome_escola)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <textarea id="cef-aviso-input" rows="3" maxlength="500" placeholder="Deixe vazio para remover o aviso." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">${esc(avisoAtual)}</textarea>
           <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">Salvar Aviso</button>
           </div>
         </form>
@@ -2070,12 +2070,12 @@
         <form onsubmit="submitDeleteCef(event, '${e.id}')" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-rose-300">Excluir Escola — ${esc(e.nome_escola)}</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <p class="text-xs text-slate-300">Esta ação apaga permanentemente todos os dados na nuvem de <strong>${esc(e.nome_escola)}</strong>. Digite o link <code class="text-rose-300 font-mono">${esc(e.slug)}</code> para confirmar:</p>
           <input id="cef-del-confirm" required placeholder="${esc(e.slug)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-rose-500/40 text-xs text-white font-mono">
           <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black cursor-pointer">Confirmar Exclusão</button>
           </div>
         </form>
@@ -2097,7 +2097,7 @@
         <form onsubmit="submitChangePassword(event)" class="space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <h3 class="text-lg font-black text-white">Alterar Senha Mestra (@rpmaster)</h3>
-            <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <button type="button" data-action="close-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="space-y-3 text-xs">
             <div>
@@ -2110,7 +2110,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
+            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
             <button type="submit" class="px-5 py-2 rounded-xl rpm-glow-btn text-white text-xs font-black cursor-pointer">Atualizar Senha</button>
           </div>
         </form>
@@ -2130,6 +2130,45 @@
       closeModal();
       showToast('Senha do RPMASTER atualizada com sucesso!');
     }
+
+    document.addEventListener('click', (ev) => {
+      const el = ev.target.closest('[data-action]');
+      if (!el) return;
+      const act = el.dataset.action;
+      switch (act) {
+        case 'toggle-pass': {
+          const inp = document.getElementById(el.dataset.target || 'rpm-pass');
+          if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+          break;
+        }
+        case 'switch-rpm-tab': switchRpmTab(el.dataset.tab); break;
+        case 'open-change-password': openChangePasswordModal(); break;
+        case 'reload-dashboard': loadRpmDashboard(true); break;
+        case 'open-create-system': openCreateSystemModal(); break;
+        case 'open-create-cef': openCreateCefModal(el.dataset.id || undefined); break;
+        case 'rpm-logout': handleRpmLogout(); break;
+        case 'set-product-filter': setProductFilter(el.dataset.filter); break;
+        case 'dismiss-toast': if (el.parentElement) el.parentElement.remove(); break;
+        case 'copy-cef-url': copyCefUrl(el.dataset.id); break;
+        case 'impersonate-cef': impersonateCef(el.dataset.id); break;
+        case 'open-cef-modules': openCefModulesModal(el.dataset.id); break;
+        case 'open-cef-block': openCefBlockModal(el.dataset.id); break;
+        case 'open-cef-aviso': openCefAvisoModal(el.dataset.id); break;
+        case 'kill-cef-sessions': killCefSessions(el.dataset.id); break;
+        case 'open-edit-cef': openEditCefModal(el.dataset.id); break;
+        case 'open-delete-cef': openDeleteCefModal(el.dataset.id); break;
+        case 'copy-tenant-url': copyTenantUrl(el.dataset.id, el.dataset.kind); break;
+        case 'impersonate-tenant': impersonateTenant(el.dataset.id); break;
+        case 'open-modules-areas': openModulesAreasModal(el.dataset.id); break;
+        case 'open-block': openBlockModal(el.dataset.id); break;
+        case 'open-aviso': openAvisoModal(el.dataset.id); break;
+        case 'kill-tenant-sessions': killTenantSessions(el.dataset.id); break;
+        case 'open-edit-tenant': openEditTenantModal(el.dataset.id); break;
+        case 'open-delete-tenant': openDeleteTenantModal(el.dataset.id); break;
+        case 'apply-color-preset': applyColorPreset(el.dataset.cor1, el.dataset.cor2); break;
+        case 'close-modal': closeModal(); break;
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       const portalLink = document.getElementById('rpm-portal-link');
