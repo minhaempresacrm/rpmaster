@@ -1538,6 +1538,20 @@
       return pool[0];
     }
 
+    function getActiveEscritorioId() {
+      const isClient = APP.user && APP.user.role === 'cliente';
+      const id = isClient
+        ? ((APP.portal && APP.portal.escritorio && APP.portal.escritorio.id) ||
+           (APP.user && APP.user.escritorio_id) ||
+           (APP.publicOffice && APP.publicOffice.id) || '')
+        : ((APP.admin && APP.admin.escritorio && APP.admin.escritorio.id) ||
+           (APP.portal && APP.portal.escritorio && APP.portal.escritorio.id) ||
+           (APP.user && APP.user.escritorio_id) ||
+           (APP.publicOffice && APP.publicOffice.id) || '');
+      const clean = String(id).trim();
+      return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(clean) ? clean : '';
+    }
+
     function storageClient(vaultId = 'vault_1') {
       const pool = getVaultPool();
       const vault = pool.find(v => v.id === vaultId) || pool[0];
@@ -3441,8 +3455,10 @@
         const comp = await compressDocumentBeforeUpload(rawFile);
         const file = comp.file;
         const targetVault = getActiveUploadVault();
+        const escId = getActiveEscritorioId();
+        if (!escId) throw new Error('Escritório da sessão não identificado.');
         const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const rawPath = `clientes/${clienteId}/${safeName}`;
+        const rawPath = `${escId}/clientes/${clienteId}/${safeName}`;
         const storedPath = targetVault.id === 'vault_1' ? rawPath : `vault:${targetVault.id}:${rawPath}`;
 
         const { error: upErr } = await storageClient(targetVault.id).upload(rawPath, file, {
@@ -4673,11 +4689,14 @@
 
       // 2) Proxy Cloudflare Edge (/api/datajud) quando aplicavel
       const isGithubPages = /github\.io$/i.test(window.location.hostname);
-      if (window.location.protocol.startsWith('http') && !isGithubPages) {
+      if (APP.token && window.location.protocol.startsWith('http') && !isGithubPages) {
         try {
           const rEdge = await fetch('/api/datajud', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-legal-token': APP.token
+            },
             body: JSON.stringify({ court: parsed.tribunalSigla.toLowerCase(), numeroProcesso: parsed.digitsOnly })
           });
           if (rEdge.ok) {
@@ -6723,39 +6742,42 @@
         }
       }
       try {
-        // Gera link assinado seguro com validade de 365 dias (31536000s) para a planilha de backup
-        const { data, error } = await storageClient(vaultId).createSignedUrl(rawPath, 31536000);
+        // Gera link assinado autenticado sob demanda com validade curta (90s)
+        const { data, error } = await storageClient(vaultId).createSignedUrl(rawPath, 90);
         if (!error && data && data.signedUrl) return data.signedUrl;
-      } catch (e) { /* fallback abaixo */ }
-      return a.file_url || rawPath;
+      } catch (e) { /* sem fallback para link de longa duracao */ }
+      return '';
     }
 
     async function exportOfficeBackupCSV() {
-      showToast('Gerando planilha com os dados e links dos documentos upados...', 'info');
+      showToast('Gerando planilha de backup com os dados e metadados dos documentos...', 'info');
       const anexos = (APP.admin && APP.admin.anexos) || [];
-      const linkByAnexoId = {};
-      const linksByClienteId = {};
+      const metaByAnexoId = {};
+      const metaByClienteId = {};
 
       for (const a of anexos) {
-        const link = await resolveAnexoDownloadLink(a);
-        linkByAnexoId[a.id] = link;
-        if (a.cliente_id && link) {
-          if (!linksByClienteId[a.cliente_id]) linksByClienteId[a.cliente_id] = [];
-          linksByClienteId[a.cliente_id].push(`${a.nome_arquivo}: ${link}`);
+        const isExternal = a.storage_path === 'external_drive'
+          || (a.file_url && /^https:\/\//i.test(String(a.file_url).trim()) && !String(a.file_url).includes('/legal-docs/'));
+        const kb = a.tamanho_bytes ? `${(Number(a.tamanho_bytes) / 1024).toFixed(1)} KB` : (isExternal ? 'Link Externo (0 KB)' : '0 KB');
+        const origem = isExternal ? 'Link Externo' : 'Cofre Privado (download autenticado no sistema)';
+        metaByAnexoId[a.id] = `ID:${a.id} | ${a.categoria || 'Documento'} | ${kb} | ${origem}`;
+        if (a.cliente_id) {
+          if (!metaByClienteId[a.cliente_id]) metaByClienteId[a.cliente_id] = [];
+          metaByClienteId[a.cliente_id].push(`${a.nome_arquivo || 'Documento'} (ID:${a.id})`);
         }
       }
 
       const rows = [
-        ['Tipo Registro', 'Nome / Descricao', 'CPF / CNJ / Cliente', 'Telefone / Categoria', 'Email / Valor', 'Status / Fase', 'Links dos Documentos Upados']
+        ['Tipo Registro', 'Nome / Descricao', 'CPF / CNJ / Cliente', 'Telefone / Categoria', 'Email / Valor', 'Status / Fase', 'Documentos (ID / Metadados)']
       ];
       (APP.admin.clientes || []).forEach(c => {
-        const docLinks = (linksByClienteId[c.id] || []).join(' | ');
-        rows.push(['CLIENTE', c.nome || '', c.cpf_cnpj || '', c.telefone || '', c.email || '', c.etapa_funil || '', docLinks || 'Sem documentos']);
+        const docRefs = (metaByClienteId[c.id] || []).join(' | ');
+        rows.push(['CLIENTE', c.nome || '', c.cpf_cnpj || '', c.telefone || '', c.email || '', c.etapa_funil || '', docRefs || 'Sem documentos']);
       });
       (APP.admin.processos || []).forEach(p => {
         const cli = (APP.admin.clientes || []).find(x => x.id === p.cliente_id);
-        const docLinks = p.cliente_id ? (linksByClienteId[p.cliente_id] || []).join(' | ') : '';
-        rows.push(['PROCESSO', p.titulo_acao || '', p.numero_cnj || '', p.tribunal || '', String(p.valor_causa || 0), p.fase_pipeline || '', docLinks || (cli ? cli.nome : '')]);
+        const docRefs = p.cliente_id ? (metaByClienteId[p.cliente_id] || []).join(' | ') : '';
+        rows.push(['PROCESSO', p.titulo_acao || '', p.numero_cnj || '', p.tribunal || '', String(p.valor_causa || 0), p.fase_pipeline || '', docRefs || (cli ? cli.nome : '')]);
       });
       (APP.admin.financeiro || []).forEach(f => {
         rows.push(['FINANCEIRO', f.descricao || '', f.forma_pagamento || '', f.categoria || '', String(f.valor || 0), f.status || '', '']);
@@ -6770,7 +6792,7 @@
           a.categoria || 'Documento',
           kb,
           a.visivel_cliente ? 'Visivel ao Cliente' : 'Restrito Advogada',
-          linkByAnexoId[a.id] || ''
+          metaByAnexoId[a.id] || `ID:${a.id}`
         ]);
       });
 
@@ -6784,7 +6806,7 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Planilha gerada com todos os dados e links dos documentos!');
+      showToast('Planilha gerada com dados e IDs dos documentos (sem links assinados expostos)!');
     }
 
     function renderAcessosView() {
@@ -7331,9 +7353,11 @@
           const mime = comp.compressed ? 'image/jpeg' : mime0;
           if (file.size > CLIENT_DOC_MAX_BYTES) { showToast(`"${raw.name}" passa de 10 MB. Envie um arquivo menor.`, 'error'); continue; }
 
+          const escId = getActiveEscritorioId();
+          if (!escId) { showToast('Escritório da sessão não identificado. Recarregue a página.', 'error'); break; }
           const ext = ({ 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif' })[mime] || 'bin';
           const rand = Math.random().toString(36).slice(2, 8);
-          const path = `clientes/${cid}/enviados/${key}_${Date.now()}_${rand}.${ext}`;
+          const path = `${escId}/clientes/${cid}/enviados/${key}_${Date.now()}_${rand}.${ext}`;
 
           const { error: upErr } = await storageClient('vault_1').upload(path, file, { cacheControl: '3600', upsert: false, contentType: mime });
           if (upErr) { showToast(`Não foi possível enviar "${raw.name}". Tente novamente.`, 'error'); continue; }
@@ -8728,12 +8752,14 @@
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
       const targetVault = getActiveUploadVault();
+      const escId = getActiveEscritorioId();
+      if (!escId) return showToast('Escritório da sessão não identificado. Recarregue a página.', 'error');
 
       for (const file of files) {
         showToast(`Enviando "${file.name}" para o Banco de Peças...`, 'info');
         try {
           const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const rawPath = `pecas_modelos/${safeName}`;
+          const rawPath = `${escId}/pecas_modelos/${safeName}`;
           const storedPath = targetVault.id === 'vault_1' ? rawPath : `vault:${targetVault.id}:${rawPath}`;
 
           const { error: upErr } = await storageClient(targetVault.id).upload(rawPath, file, {
@@ -8781,8 +8807,10 @@
       showToast(`Anexando arquivo "${file.name}" em "${p.titulo}"...`, 'info');
       try {
         const targetVault = getActiveUploadVault();
+        const escId = getActiveEscritorioId();
+        if (!escId) throw new Error('Escritório da sessão não identificado.');
         const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const rawPath = `pecas_modelos/${safeName}`;
+        const rawPath = `${escId}/pecas_modelos/${safeName}`;
         const storedPath = targetVault.id === 'vault_1' ? rawPath : `vault:${targetVault.id}:${rawPath}`;
 
         const { error: upErr } = await storageClient(targetVault.id).upload(rawPath, file, {
@@ -9022,8 +9050,10 @@
       if (file) {
         showToast(`Enviando arquivo "${file.name}"...`, 'info');
         const targetVault = getActiveUploadVault();
+        const escId = getActiveEscritorioId();
+        if (!escId) return showToast('Escritório da sessão não identificado. Recarregue a página.', 'error');
         const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const rawPath = `pecas_modelos/${safeName}`;
+        const rawPath = `${escId}/pecas_modelos/${safeName}`;
         storagePath = targetVault.id === 'vault_1' ? rawPath : `vault:${targetVault.id}:${rawPath}`;
 
         const { error: upErr } = await storageClient(targetVault.id).upload(rawPath, file, {
